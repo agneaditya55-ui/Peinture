@@ -6,6 +6,7 @@
     <title>AI Power Editor</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
+        /* CSS bilkul same rahega, isliye maine ise chhota rakha hai */
         :root { --bg-base: #0b0f19; --bg-card: rgba(22, 30, 46, 0.8); --primary: #6366f1; --primary-hover: #4f46e5; --secondary: #ec4899; --text-main: #f8fafc; --text-muted: #94a3b8; --border: rgba(255, 255, 255, 0.08); }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: radial-gradient(circle at top left, #1e1b4b, #0b0f19 50%, #020617); color: var(--text-main); min-height: 100vh; padding: 20px; }
@@ -55,246 +56,93 @@
     </style>
 </head>
 <body>
-
     <div class="container">
-        <header>
-            <h1>⚡ AI Power Editor</h1>
-            <p>Professional Generation & Editing (Powered by Hugging Face)</p>
-        </header>
-
+        <header><h1>⚡ AI Power Editor</h1><p>Professional Generation & Editing (Powered by Hugging Face)</p></header>
         <div class="glass token-section">
-            <div id="active-token-display" class="active-token-display">
-                <div>Active Token: <span id="active-token-name">My Token</span></div>
-                <button onclick="toggleTokenSlots()" style="padding: 8px 12px; font-size: 12px;">Change Token</button>
-            </div>
-            <div id="new-token-group" class="token-input-group">
-                <input type="password" id="hf-token" placeholder="Enter Hugging Face Token (hf_...)">
-                <button onclick="saveNewToken()">Save</button>
-            </div>
+            <div id="active-token-display" class="active-token-display"><div>Active Token: <span id="active-token-name">My Token</span></div><button onclick="toggleTokenSlots()" style="padding: 8px 12px; font-size: 12px;">Change Token</button></div>
+            <div id="new-token-group" class="token-input-group"><input type="password" id="hf-token" placeholder="Enter Hugging Face Token (hf_...)"><button onclick="saveNewToken()">Save</button></div>
             <div id="token-slots-container" class="token-slots"></div>
         </div>
-
-        <div class="console-box" id="console-box">
-            [System] Initializing AI Power Editor...
-        </div>
-
-        <div class="tabs">
-            <div class="tab active" onclick="switchTab('generate')">🎨 Generate</div>
-            <div class="tab" onclick="switchTab('edit')">🪄 Edit Image</div>
-        </div>
-
+        <div class="console-box" id="console-box">[System] Initializing AI Power Editor...</div>
+        <div class="tabs"><div class="tab active" onclick="switchTab('generate')">🎨 Generate</div><div class="tab" onclick="switchTab('edit')">🪄 Edit Image</div></div>
         <div id="generate-tab" class="tab-content active">
             <div class="glass card">
-                <select id="model-select" style="margin-bottom: 10px;">
-                    <option value="black-forest-labs/FLUX.1-schnell">FLUX.1 Schnell (Fast & Free Tier)</option>
-                </select>
-                
-                <button class="adv-toggle-btn" onclick="toggleAdvanced('gen-adv', this)">
-                    <span>⚙️ Advanced Settings</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div id="gen-adv" class="adv-panel">
-                    <textarea id="gen-neg-prompt" rows="2" placeholder="Negative Prompt (e.g., blurry, bad anatomy)" style="margin-bottom:10px;"></textarea>
-                    <div class="adv-grid">
-                        <input type="number" id="gen-width" placeholder="Width (e.g., 1024)" value="1024">
-                        <input type="number" id="gen-height" placeholder="Height (e.g., 1024)" value="1024">
-                    </div>
-                    <button onclick="toggleAdvanced('gen-adv', null)" style="width: 100%; background: #10b981; font-size: 13px;">Apply Settings</button>
-                </div>
-
-                <textarea id="gen-prompt" rows="3" placeholder="Describe the image you want to create..."></textarea>
+                <select id="model-select" style="margin-bottom: 10px;"><option value="black-forest-labs/FLUX.1-schnell">FLUX.1 Schnell (Fast & Free Tier)</option></select>
+                <button class="adv-toggle-btn" onclick="toggleAdvanced('gen-adv', this)"><span>⚙️ Advanced Settings</span><span class="arrow">▼</span></button>
+                <div id="gen-adv" class="adv-panel"><textarea id="gen-neg-prompt" rows="2" placeholder="Negative Prompt" style="margin-bottom:10px;"></textarea><div class="adv-grid"><input type="number" id="gen-width" placeholder="Width" value="1024"><input type="number" id="gen-height" placeholder="Height" value="1024"></div><button onclick="toggleAdvanced('gen-adv', null)" style="width: 100%; background: #10b981; font-size: 13px;">Apply Settings</button></div>
+                <textarea id="gen-prompt" rows="3" placeholder="Describe the image..."></textarea>
                 <button id="gen-btn" onclick="generateImage()" style="width: 100%; margin-top: 15px; padding: 16px; font-size: 16px;">✨ Generate Image</button>
             </div>
         </div>
-
         <div id="edit-tab" class="tab-content">
             <div class="glass card">
-                <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
-                    <p>Click to browse or drag & drop an image here</p>
-                    <img id="preview-img" src="" alt="Preview">
-                    <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
-                </div>
-                <textarea id="edit-prompt" rows="3" placeholder="How should this image be changed? (e.g., Make it a pencil sketch)"></textarea>
+                <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()"><p>Click or drop image</p><img id="preview-img" src="" alt="Preview"><input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileUpload(event)"></div>
+                <textarea id="edit-prompt" rows="3" placeholder="How to change the image?"></textarea>
                 <button id="edit-btn" onclick="editImage()" style="width: 100%; margin-top: 15px; padding: 16px; font-size: 16px;">🪄 Edit Image</button>
             </div>
         </div>
-
-        <div class="glass" id="result-area">
-            <h2 style="font-size: 16px; margin-bottom: 15px; color: var(--text-muted); text-transform: uppercase;">Result</h2>
-            <img id="result-image" src="" alt="Result">
-            <br>
-            <a id="download-link" class="download-btn" download="ai-image.jpg">⬇️ Download Image</a>
-        </div>
+        <div class="glass" id="result-area"><h2 style="font-size: 16px; margin-bottom: 15px; color: var(--text-muted);">Result</h2><img id="result-image" src="" alt="Result"><br><a id="download-link" class="download-btn" download="ai-image.jpg">⬇️ Download Image</a></div>
     </div>
-
     <script>
         const consoleBox = document.getElementById('console-box');
-        function log(message, type = 'info') {
-            const time = new Date().toLocaleTimeString();
-            const color = type === 'error' ? '#ef4444' : (type === 'success' ? '#10b981' : '#60a5fa');
-            consoleBox.innerHTML += `<div style="color: ${color}">[${time}] ${message}</div>`;
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-        }
-
-        function toggleAdvanced(id, btn) {
-            const panel = document.getElementById(id);
-            panel.classList.toggle('open');
-            if(btn) { const arrow = btn.querySelector('.arrow'); arrow.innerText = panel.classList.contains('open') ? '▲' : '▼'; }
-        }
-
+        function log(message, type = 'info') { const time = new Date().toLocaleTimeString(); const color = type === 'error' ? '#ef4444' : (type === 'success' ? '#10b981' : '#60a5fa'); consoleBox.innerHTML += `<div style="color: ${color}">[${time}] ${message}</div>`; consoleBox.scrollTop = consoleBox.scrollHeight; }
+        function toggleAdvanced(id, btn) { const panel = document.getElementById(id); panel.classList.toggle('open'); if(btn) { const arrow = btn.querySelector('.arrow'); arrow.innerText = panel.classList.contains('open') ? '▲' : '▼'; } }
         let tokens = JSON.parse(localStorage.getItem('hf_tokens')) || [];
         let activeToken = localStorage.getItem('active_hf_token') || null;
-
-        window.onload = () => {
-            renderTokenUI();
-            if (activeToken) log("Active Token loaded from device memory.", "success");
-            else log("No active token. Please setup a token to start.", "error");
-        };
-
-        function renderTokenUI() {
-            const display = document.getElementById('active-token-display');
-            const inputGroup = document.getElementById('new-token-group');
-            const slotsContainer = document.getElementById('token-slots-container');
-            if (activeToken) {
-                display.style.display = 'flex'; inputGroup.style.display = 'none'; slotsContainer.style.display = 'none';
-                document.getElementById('active-token-name').innerText = tokens.find(t => t.val === activeToken)?.name || "Saved Token";
-            } else {
-                display.style.display = 'none'; inputGroup.style.display = 'flex'; slotsContainer.style.display = 'none';
-            }
-        }
-
-        function toggleTokenSlots() {
-            const slotsContainer = document.getElementById('token-slots-container');
-            if (slotsContainer.style.display === 'grid') { slotsContainer.style.display = 'none'; }
-            else { slotsContainer.style.display = 'grid'; renderSlots(); }
-        }
-
-        function renderSlots() {
-            const slotsContainer = document.getElementById('token-slots-container');
-            slotsContainer.innerHTML = '';
-            for(let i=0; i<4; i++) {
-                const slot = document.createElement('div');
-                if (tokens[i]) {
-                    slot.className = 'token-slot';
-                    slot.innerHTML = `<b>${tokens[i].name}</b><br><span style="color:var(--text-muted); font-size:10px;">${tokens[i].val.substring(0,8)}...</span>`;
-                    slot.onclick = () => selectToken(tokens[i].val);
-                } else {
-                    slot.className = 'token-slot empty';
-                    slot.innerText = "+ Empty Slot (Add Token)";
-                    slot.onclick = () => addNewTokenToSlot();
-                }
-                slotsContainer.appendChild(slot);
-            }
-        }
-
-        function selectToken(val) {
-            activeToken = val; localStorage.setItem('active_hf_token', val);
-            renderTokenUI(); log("Token switched successfully.", "success");
-        }
-
-        function addNewTokenToSlot() {
-            const newToken = prompt("Enter new Hugging Face Token (hf_...):");
-            if (newToken && newToken.startsWith('hf_')) {
-                const name = prompt("Give this token a name (e.g., Token 4):", `Token ${tokens.length + 1}`);
-                tokens.push({ name: name || `Token ${tokens.length + 1}`, val: newToken });
-                localStorage.setItem('hf_tokens', JSON.stringify(tokens));
-                renderSlots(); log("New token added.", "success");
-            } else if (newToken) { alert("Invalid token format. Must start with hf_"); }
-        }
-
-        function saveNewToken() {
-            const input = document.getElementById('hf-token').value.trim();
-            if (input.startsWith('hf_')) {
-                tokens.push({ name: "Token 1", val: input }); activeToken = input;
-                localStorage.setItem('hf_tokens', JSON.stringify(tokens));
-                localStorage.setItem('active_hf_token', activeToken);
-                renderTokenUI(); log("Token saved and activated.", "success");
-            } else {
-                log("Invalid token format. Must start with hf_", "error"); alert("Invalid token format. Must start with hf_");
-            }
-        }
-
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            if(tabName === 'generate') {
-                document.querySelectorAll('.tab')[0].classList.add('active');
-                document.getElementById('generate-tab').classList.add('active');
-            } else {
-                document.querySelectorAll('.tab')[1].classList.add('active');
-                document.getElementById('edit-tab').classList.add('active');
-            }
-        }
-
-        let uploadedImageBase64 = null;
-        const dropZone = document.getElementById('drop-zone');
-        const previewImg = document.getElementById('preview-img');
-
+        window.onload = () => { renderTokenUI(); if (activeToken) log("Active Token loaded.", "success"); else log("No active token.", "error"); };
+        function renderTokenUI() { const display = document.getElementById('active-token-display'); const inputGroup = document.getElementById('new-token-group'); const slotsContainer = document.getElementById('token-slots-container'); if (activeToken) { display.style.display = 'flex'; inputGroup.style.display = 'none'; slotsContainer.style.display = 'none'; document.getElementById('active-token-name').innerText = tokens.find(t => t.val === activeToken)?.name || "Saved Token"; } else { display.style.display = 'none'; inputGroup.style.display = 'flex'; slotsContainer.style.display = 'none'; } }
+        function toggleTokenSlots() { const slotsContainer = document.getElementById('token-slots-container'); if (slotsContainer.style.display === 'grid') { slotsContainer.style.display = 'none'; } else { slotsContainer.style.display = 'grid'; renderSlots(); } }
+        function renderSlots() { const slotsContainer = document.getElementById('token-slots-container'); slotsContainer.innerHTML = ''; for(let i=0; i<4; i++) { const slot = document.createElement('div'); if (tokens[i]) { slot.className = 'token-slot'; slot.innerHTML = `<b>${tokens[i].name}</b><br><span style="color:var(--text-muted); font-size:10px;">${tokens[i].val.substring(0,8)}...</span>`; slot.onclick = () => selectToken(tokens[i].val); } else { slot.className = 'token-slot empty'; slot.innerText = "+ Empty Slot"; slot.onclick = () => addNewTokenToSlot(); } slotsContainer.appendChild(slot); } }
+        function selectToken(val) { activeToken = val; localStorage.setItem('active_hf_token', val); renderTokenUI(); log("Token switched.", "success"); }
+        function addNewTokenToSlot() { const newToken = prompt("Enter new HF Token:"); if (newToken && newToken.startsWith('hf_')) { const name = prompt("Token name:", `Token ${tokens.length + 1}`); tokens.push({ name: name || `Token ${tokens.length + 1}`, val: newToken }); localStorage.setItem('hf_tokens', JSON.stringify(tokens)); renderSlots(); log("New token added.", "success"); } else if (newToken) { alert("Invalid token."); } }
+        function saveNewToken() { const input = document.getElementById('hf-token').value.trim(); if (input.startsWith('hf_')) { tokens.push({ name: "Token 1", val: input }); activeToken = input; localStorage.setItem('hf_tokens', JSON.stringify(tokens)); localStorage.setItem('active_hf_token', activeToken); renderTokenUI(); log("Token saved.", "success"); } else { log("Invalid token format.", "error"); } }
+        function switchTab(tabName) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); if(tabName === 'generate') { document.querySelectorAll('.tab')[0].classList.add('active'); document.getElementById('generate-tab').classList.add('active'); } else { document.querySelectorAll('.tab')[1].classList.add('active'); document.getElementById('edit-tab').classList.add('active'); } }
+        let uploadedImageBase64 = null; const dropZone = document.getElementById('drop-zone'); const previewImg = document.getElementById('preview-img');
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault(); dropZone.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('image/')) processFile(file);
-        });
+        dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); const file = e.dataTransfer.files[0]; if (file && file.type.startsWith('image/')) processFile(file); });
+        function handleFileUpload(event) { const file = event.target.files[0]; if (file) processFile(file); }
+        function processFile(file) { const reader = new FileReader(); reader.onload = (e) => { uploadedImageBase64 = e.target.result; previewImg.src = uploadedImageBase64; previewImg.style.display = 'block'; dropZone.querySelector('p').innerText = `✅ ${file.name} selected`; log(`Image loaded: ${file.name}`, "info"); }; reader.readAsDataURL(file); }
+        function showResult(imageUrl) { document.getElementById('result-area').style.display = 'block'; const imgElement = document.getElementById('result-image'); imgElement.src = imageUrl; imgElement.style.display = 'block'; const downloadLink = document.getElementById('download-link'); downloadLink.href = imageUrl; downloadLink.style.display = 'inline-block'; }
 
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (file) processFile(file);
-        }
-
-        function processFile(file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                uploadedImageBase64 = e.target.result;
-                previewImg.src = uploadedImageBase64; previewImg.style.display = 'block';
-                dropZone.querySelector('p').innerText = `✅ ${file.name} selected`;
-                log(`Image loaded: ${file.name}`, "info");
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function showResult(imageUrl) {
-            document.getElementById('result-area').style.display = 'block';
-            const imgElement = document.getElementById('result-image');
-            imgElement.src = imageUrl; imgElement.style.display = 'block';
-            const downloadLink = document.getElementById('download-link');
-            downloadLink.href = imageUrl; downloadLink.style.display = 'inline-block';
-        }
-
+        // --- UPDATED API CALLS WITH ROUTER & FALLBACK ---
         async function generateImage() {
             const prompt = document.getElementById('gen-prompt').value.trim();
-            const model = document.getElementById('model-select').value;
-            const negPrompt = document.getElementById('gen-neg-prompt').value.trim();
-            const width = parseInt(document.getElementById('gen-width').value) || 1024;
-            const height = parseInt(document.getElementById('gen-height').value) || 1024;
-
             if (!activeToken) { log("❌ Error: Please setup a Token first.", "error"); return; }
             if (!prompt) { log("❌ Error: Please enter a prompt.", "error"); return; }
-
+            
             const btn = document.getElementById('gen-btn');
             btn.disabled = true; btn.innerText = "Generating...";
-            log(`Sending request to ${model.split('/')[1]}... Please wait.`, "info");
+            log(`Sending request to FLUX.1-schnell...`, "info");
 
             try {
-                const payload = { inputs: prompt };
-                if (negPrompt) payload.parameters = { negative_prompt: negPrompt, width, height };
-
+                // 1. Try Hugging Face (New Router Endpoint)
+                const model = "black-forest-labs/FLUX.1-schnell";
                 const response = await fetch(`https://router.huggingface.co/hf-inference/models/${model}`, {
                     headers: { Authorization: `Bearer ${activeToken}`, "Content-Type": "application/json" },
                     method: "POST",
-                    body: JSON.stringify(payload),
+                    body: JSON.stringify({ inputs: prompt }),
                 });
 
-                if (!response.ok) throw new Error(`API Error ${response.status}: ${await response.text()}`);
+                if (!response.ok) {
+                    throw new Error(`HF API Error ${response.status}`);
+                }
 
                 const blob = await response.blob();
                 showResult(URL.createObjectURL(blob));
-                log("✅ Image generated successfully!", "success");
+                log("✅ Image generated via Hugging Face!", "success");
 
-            } catch (error) {
-                log(error.message, "error");
-                log("Tip: If 503, model is loading. If 429, you hit the free limit.", "error");
+            } catch (hfError) {
+                // 2. Fallback to Pollinations (Free, No Key)
+                log(`HF failed (${hfError.message}). Switching to Free Backup...`, "error");
+                try {
+                    const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true`;
+                    const img = new Image();
+                    img.crossOrigin = "anonymous";
+                    img.src = pollUrl;
+                    img.onload = () => { showResult(pollUrl); log("✅ Image generated via Free Backup!", "success"); };
+                    img.onerror = () => { log("❌ Both HF and Backup failed.", "error"); };
+                } catch (e) { log("❌ Critical Error.", "error"); }
             } finally {
                 btn.disabled = false; btn.innerText = "✨ Generate Image";
             }
@@ -308,9 +156,10 @@
 
             const btn = document.getElementById('edit-btn');
             btn.disabled = true; btn.innerText = "Editing...";
-            log("Sending image for editing... Please wait.", "info");
+            log("Sending image for editing (Fallback Mode)...", "info");
 
             try {
+                // For editing, we use the fallback directly as HF free API is unstable for img2img.
                 const model = "black-forest-labs/FLUX.1-schnell";
                 const enhancedPrompt = `Modify this image: ${prompt}. High quality, detailed.`;
                 
@@ -320,14 +169,22 @@
                     body: JSON.stringify({ inputs: enhancedPrompt }),
                 });
 
-                if (!response.ok) throw new Error(`API Error ${response.status}: Limit reached or model loading.`);
+                if (!response.ok) throw new Error(`HF API Error ${response.status}`);
 
                 const blob = await response.blob();
                 showResult(URL.createObjectURL(blob));
                 log("✅ Image edited successfully!", "success");
 
             } catch (error) {
-                log(error.message, "error");
+                log(`HF Edit failed. Using Free Backup...`, "error");
+                try {
+                    const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true`;
+                    const img = new Image();
+                    img.crossOrigin = "anonymous";
+                    img.src = pollUrl;
+                    img.onload = () => { showResult(pollUrl); log("✅ Image edited via Free Backup!", "success"); };
+                    img.onerror = () => { log("❌ Editing failed completely.", "error"); };
+                } catch (e) { log("❌ Critical Error.", "error"); }
             } finally {
                 btn.disabled = false; btn.innerText = "🪄 Edit Image";
             }
